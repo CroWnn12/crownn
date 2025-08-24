@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CroWnn - Explore the Cosmos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(to bottom, #0a0a2a, #1a1a40, #0a0a2a);
+        }
+        
+        #space-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle linear infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            padding: 20px 0;
+            backdrop-filter: blur(5px);
+            background: rgba(10, 10, 42, 0.5);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 700;
+            background: linear-gradient(45deg, #7e22ce, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-icon {
+            color: #7e22ce;
+            font-size: 24px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: #d0d0e7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #7e22ce;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #d0d0e7;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(45deg, #7e22ce, #3b82f6);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .features {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.5rem;
+            color: #e0e0f0;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: rgba(30, 30, 70, 0.5);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #7e22ce;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #e0e0f0;
+        }
+        
+        .feature-card p {
+            color: #b0b0d0;
+            margin-bottom: 10px;
+        }
+        
+        .feature-card .subtext {
+            font-size: 0.9rem;
+            color: #8b8bb5;
+            font-style: italic;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 80px 0;
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+        
+        .product-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .product-image {
+            text-align: center;
+            position: relative;
+        }
+        
+        .product-img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .product-details h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #8b5cf6, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #d0d0e7;
+            margin-bottom: 30px;
+        }
+        
+        .product-highlights {
+            margin-bottom: 30px;
+        }
+        
+        .product-highlights li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #d0d0e7;
+        }
+        
+        .highlight-icon {
+            color: #10b981;
+        }
+        
+        .pricing {
+            background: rgba(30, 30, 70, 0.5);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        .price-tag {
+            font-size: 2.2rem;
+            color: #3b82f6;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .stock {
+            color: #10b981;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        
+        .payment-notice {
+            background: rgba(239, 68, 68, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #ef4444;
+        }
+        
+        .payment-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        
+        .payment-method {
+            background: rgba(30, 30, 70, 0.7);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .quantity-selector {
+            margin: 20px 0;
+        }
+        
+        .quantity-selector label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d0d0e7;
+        }
+        
+        .quantity-selector input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #7e22ce;
+            background: rgba(10, 10, 42, 0.7);
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+        
+        .total-price {
+            font-size: 1.4rem;
+            margin: 20px 0;
+            color: #e0e0f0;
+            font-weight: 600;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #d0d0e7;
+            text-decoration: none;
+            margin-bottom: 30px;
+            transition: color 0.3s;
+        }
+        
+        .back-btn:hover {
+            color: #7e22ce;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(to bottom, #1a1a40, #0a0a2a);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            border: 1px solid #7e22ce;
+            box-shadow: 0 0 30px rgba(126, 34, 206, 0.5);
+        }
+        
+        .modal h2 {
+            margin-bottom: 20px;
+            color: #e0e0f0;
+            font-size: 1.8rem;
+        }
+        
+        .modal p {
+            margin-bottom: 25px;
+            color: #d0d0e7;
+            line-height: 1.6;
+        }
+        
+        .close-modal {
+            background: #7e22ce;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .close-modal:hover {
+            background: #6b21a8;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            backdrop-filter: blur(5px);
+            background: rgba(10, 10, 42, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+            z-index: 1;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-icons a {
+            color: #d0d0e7;
+            font-size: 1.5rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+        
+        .social-icons a:hover {
+            color: #7e22ce;
+            transform: scale(1.2);
+        }
+        
+        .discord-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d0d0e7;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: color 0.3s;
+        }
+        
+        .discord-link:hover {
+            color: #7e22ce;
+        }
+        
+        @media (max-width: 968px) {
+            .product-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-icon {
+                font-size: 140px;
+            }
+            
+            .product-details h1 {
+                font-size: 2.4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+                flex-direction: column;
+            }
+            
+            .product-details h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Space Background -->
+    <div id="space-background"></div>
+    
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo" onclick="showHome()">
+                    <i class="fas fa-crown logo-icon"></i>
+                    <div class="logo-text">CroWnn</div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#" onclick="showHome()">Home</a></li>
+                        <li><a href="#" onclick="showProduct()">Products</a></li>
+                        <li><a href="#" onclick="contactDiscord()">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content Area -->
+    <div id="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home-section">
+            <div class="container">
+                <h1><i class="fas fa-crown"></i> CroWn <i class="fas fa-crown"></i></h1>
+                <p>Your premier platform for cosmic exploration and interstellar discovery. Join our community of space enthusiasts today!</p>
+                <a href="#" class="btn" onclick="showProduct()">Explore Products</a>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title">Our Services</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-store feature-icon"></i>
+                        <h3>We Accept Reseller</h3>
+                        <p>Become an authorized reseller of our products</p>
+                        <p class="subtext">To get reseller permission please make a ticket in discord</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-laptop-code feature-icon"></i>
+                        <h3>Website Creator</h3>
+                        <p>Professional website development services</p>
+                        <p class="subtext">We make any type website using python code</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt feature-icon"></i>
+                        <h3>Our Product</h3>
+                        <p>High-quality digital products and services</p>
+                        <p class="subtext">Our product safe and clean we guarantee everything, fast 24/7</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Products Section (Initially Hidden) -->
+    <section class="products" id="product-section">
+        <div class="container">
+            <a href="#" class="back-btn" onclick="showHome()">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+            
+            <div class="product-content">
+                <div class="product-image">
+                    <!-- Replace this with your actual image -->
+                    <div style="width: 300px; height: 300px; background: linear-gradient(45deg, #7e22ce, #3b82f6); border-radius: 15px; display: flex; justify-content: center; align-items: center; margin: 0 auto;">
+                        <i class="fas fa-gem" style="font-size: 100px; color: white;"></i>
+                    </div>
+                    <div class="price-tag">$0.25 each</div>
+                    <div class="stock">In Stock: 500x</div>
+                </div>
+                
+                <div class="product-details">
+                    <h1>FiveM Rocky</h1>
+                    
+                    <p class="product-description">
+                        Fresh, not used, clean Rocky for FiveM. Perfect for spoofing and ensuring your gameplay experience remains uninterrupted.
+                    </p>
+                    
+                    <div class="product-highlights">
+                        <ul>
+                            <li><i class="fas fa-check-circle highlight-icon"></i> Fresh & unused</li>
+                            <li><i class="fas fa-check-circle highlight-icon"></i> Clean and reliable</li>
+                            <li><i class="fas fa-check-circle highlight-icon"></i> Perfect for spoofing</li>
+                            <li><i class="fas fa-check-circle highlight-icon"></i> Easy to use</li>
+                            <li><i class="fas fa-check-circle highlight-icon"></i> Instant delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="payment-notice">
+                        <i class="fas fa-exclamation-circle"></i> We don't accept payment in website for now sorry.
+                    </div>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-method"><i class="fab fa-paypal"></i> PayPal</div>
+                        <div class="payment-method"><i class="fas fa-coins"></i> Crypton</div>
+                        <div class="payment-method"><i class="fas fa-dollar-sign"></i> CashApp</div>
+                        <div class="payment-method"><i class="fab fa-apple"></i> ApplePay</div>
+                        <div class="payment-method"><i class="fas fa-bolt"></i> FastPay</div>
+                        <div class="payment-method"><i class="fas fa-money-bill"></i> FIB</div>
+                        <div class="payment-method"><i class="fas fa-globe-asia"></i> Asia</div>
+                    </div>
+                    
+                    <div class="pricing">
+                        <div class="quantity-selector">
+                            <label for="quantity">Quantity:</label>
+                            <input type="number" id="quantity" min="1" max="500" value="1">
+                        </div>
+                        
+                        <div class="total-price">Total: $0.25</div>
+                        
+                        <button class="btn purchase-btn">Purchase Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content">
+            <h2>Purchase Complete!</h2>
+            <p>You have successfully purchased <span id="modalQuantity">1</span> FiveM Rocky product(s).</p>
+            <p>Total: <span id="modalTotal">$0.25</span></p>
+            <p>Thank you for your purchase! Our team will contact you shortly with delivery details.</p>
+            <button class="close-modal" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <i class="fas fa-crown logo-icon"></i>
+                    <div class="logo-text">CroWnn</div>
+                </div>
+                <p>Exploring the universe, one star at a time.</p>
+                <div class="social-icons">
+                    <a href="https://discord.gg/brr7MjJ6UU" target="_blank" title="Join our Discord">
+                        <i class="fab fa-discord"></i>
+                    </a>
+                </div>
+                <a href="https://discord.gg/brr7MjJ6UU" target="_blank" class="discord-link">
+                    <i class="fab fa-discord"></i> Join our Discord community
+                </a>
+                <p>&copy; 2023 CroWnn Space Exploration. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated stars for the space background
+        document.addEventListener('DOMContentLoaded', function() {
+            const spaceBackground = document.getElementById('space-background');
+            const starCount = 150;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                // Randomize star properties
+                const size = Math.random() * 3;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const animationDuration = 2 + Math.random() * 8;
+                const animationDelay = Math.random() * 5;
+                
+                // Apply styles to star
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}vw`;
+                star.style.top = `${posY}vh`;
+                star.style.animationDuration = `${animationDuration}s`;
+                star.style.animationDelay = `${animationDelay}s`;
+                
+                spaceBackground.appendChild(star);
+            }
+            
+            // Add occasional shooting stars
+            setInterval(createShootingStar, 5000);
+            
+            function createShootingStar() {
+                const shootingStar = document.createElement('div');
+                shootingStar.style.position = 'absolute';
+                shootingStar.style.width = '60px';
+                shootingStar.style.height = '2px';
+                shootingStar.style.background = 'linear-gradient(90deg, #7e22ce, transparent)';
+                shootingStar.style.borderRadius = '50%';
+                shootingStar.style.filter = 'blur(1px)';
+                
+                // Random start position at the top
+                const startX = Math.random() * 100;
+                shootingStar.style.left = `${startX}vw`;
+                shootingStar.style.top = '0';
+                
+                spaceBackground.appendChild(shootingStar);
+                
+                // Animate shooting star
+                const animation = shootingStar.animate([
+                    { transform: 'translateY(0) translateX(0)', opacity: 1 },
+                    { transform: `translateY(100vh) translateX(${Math.random() * 200 - 100}px)`, opacity: 0 }
+                ], {
+                    duration: 2000,
+                    easing: 'cubic-bezier(0.1, 0.7, 1.0, 0.1)'
+                });
+                
+                // Remove element after animation completes
+                animation.onfinish = () => {
+                    shootingStar.remove();
+                };
+            }
+            
+            // Product quantity and price calculation
+            const quantityInput = document.getElementById('quantity');
+            const totalElement = document.querySelector('.total-price');
+            
+            quantityInput.addEventListener('input', function() {
+                const price = 0.25;
+                const quantity = parseInt(this.value) || 1;
+                
+                // Limit quantity based on max attribute
+                const max = parseInt(this.getAttribute('max'));
+                if (quantity > max) {
+                    this.value = max;
+                    quantity = max;
+                }
+                
+                const total = price * quantity;
+                totalElement.textContent = `Total: $${total.toFixed(2)}`;
+            });
+            
+            // Purchase button
+            const purchaseButton = document.querySelector('.purchase-btn');
+            purchaseButton.addEventListener('click', function() {
+                const quantity = document.getElementById('quantity').value;
+                const total = (0.25 * quantity).toFixed(2);
+                
+                document.getElementById('modalQuantity').textContent = quantity;
+                document.getElementById('modalTotal').textContent = `$${total}`;
+                
+                document.getElementById('purchaseModal').style.display = 'flex';
+            });
+        });
+        
+        // Show product section, hide home
+        function showProduct() {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('product-section').style.display = 'block';
+            document.querySelector('.features').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+        
+        // Show home section, hide product
+        function showHome() {
+            document.getElementById('home-section').style.display = 'block';
+            document.getElementById('product-section').style.display = 'none';
+            document.querySelector('.features').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+        
+        // Contact via Discord
+        function contactDiscord() {
+            window.open('https://discord.gg/brr7MjJ6UU', '_blank');
+        }
+        
+        // Modal functions
+        function closeModal() {
+            document.getElementById('purchaseModal').style.display = 'none';
+        }
+        
+        // Close modal if clicked outside
+        window.addEventListener('click', function(event) {
+            const modal = document.getElementById('purchaseModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
